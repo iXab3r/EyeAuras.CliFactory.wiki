@@ -6,14 +6,14 @@ the CLI does not silently copy secrets from an old storage system.
 
 ## Windows: Credential Manager to DPAPI files
 
-**Applies to:** existing Windows installations of TeamCity CLI and YouTrack CLI moving to a
-DPAPI-enabled Core build. macOS and Linux keep their system keyring.
+**Applies to:** existing Windows installations upgrading from **0.4.2 or earlier** to
+**0.5.0 or later**. macOS and Linux keep their system keyring.
 
-**Release status:** the DPAPI implementation is currently available as a local source build.
-A first published DPAPI release number has not been assigned in this guide. Local builds can
-still report `0.4.2`, so the version string alone does not prove which storage implementation
-is installed. Use the matching release notes or a verified build, rather than assuming that
-the current npm `latest` already contains this change.
+**First published DPAPI version: [0.5.0](https://github.com/iXab3r/EyeAuras.CliFactory/releases/tag/v0.5.0)**
+for all three npm packages: `@eyeauras/cli-factory`, `@eyeauras/teamcity-cli` and
+`@eyeauras/youtrack-cli`. The two CLIs depend on the matching Core version.
+Development builds made before publication may still report `0.4.2`; use a published release
+to establish this version boundary reliably.
 
 ### The five-year-old explanation
 
@@ -46,8 +46,13 @@ profile index location. Keep the same profile names and supported URL spelling.
 
 ### Easiest route: sign in again
 
-1. Install a verified DPAPI-enabled build of **both tools you use**. For a published release,
-   use the package names `@eyeauras/youtrack-cli` and `@eyeauras/teamcity-cli`. For a local build,
+1. Install the first DPAPI release of **both tools you use** (or a later published release):
+
+   ```powershell
+   npm install --global @eyeauras/youtrack-cli@0.5.0 @eyeauras/teamcity-cli@0.5.0
+   ```
+
+   npm installs the matching Core dependency automatically. For a local build,
    install its matching Core, TeamCity and YouTrack tarballs together so npm uses that Core.
    Check the resolved executable with `Get-Command youtrack-cli -All` or
    `Get-Command teamcity-cli -All`, then run its `--version`.
